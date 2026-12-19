@@ -19,7 +19,7 @@ window.BIRTHDAY_CONFIG = {
 
   /* ---------- 2. MÀN MỞ QUÀ ---------- */
   gift: {
-    eyebrow: "Quà",
+    eyebrow: "Chúc mừng xinh nhật",
     hint: "Chạm để mở quà 🎁",
     opened: "Món quà là… 💝",
   },
@@ -74,7 +74,7 @@ window.BIRTHDAY_CONFIG = {
     // Nội dung thư: xuống dòng bằng Enter bình thường.
     body: `Chúc chúc –
 Chúc sinh nhật vui vẻ nghen
-Tuổi mới thêm nhiều niềm vui mới và ngày càng học giỏi xinh đẹp nhen :)))
+Chúc em tuổi mới thêm nhiều niềm vui mới và ngày càng học giỏi xinh đẹp nhen :)))
  Sinh nhật vui vẻ ! 🎂`,
   },
 

@@ -54,15 +54,13 @@ window.BIRTHDAY_CONFIG = {
 
   /* ---------- 5. KỶ NIỆM ---------- */
   memories: {
-    title: "Em của của quá khứ",
+    title: "Em của quá khứ",
     subtitle: "Vuốt sang để xem, chạm để phóng to.",
   },
-  // Ảnh: bỏ vào thư mục images/. Chưa có ảnh thì trang hiện biểu tượng emoji thay thế.
+  // Ảnh: bỏ vào thư mục images/. caption để trống thì ảnh không có chú thích.
   photos: [
-    { src: "images/1.webp", caption: "Ngày đầu tiên đi học 🎒", emoji: "🎒" },
-    { src: "images/2.webp", caption: "Chuyến đi biển năm ấy 🌊", emoji: "🌊" },
-    { src: "images/3.webp", caption: "Bé mèo đầu tiên của em 🐱", emoji: "🐱" },
-    { src: "images/4.webp", caption: "Sinh nhật năm ngoái 🎂", emoji: "🎂" },
+    { src: "images/1.webp", caption: "", emoji: "🐱" },
+    { src: "images/2.webp", caption: "", emoji: "🎂" },
   ],
 
   /* ---------- 6. LÁ THƯ ---------- */
@@ -78,18 +76,7 @@ Chúc em tuổi mới thêm nhiều niềm vui mới và ngày càng học giỏ
  Sinh nhật vui vẻ ! 🎂`,
   },
 
-  /* ---------- 7. THẺ LẬT "ĐIỀU MUỐN NÓI" ---------- */
-  wishesTitle: "Điều anh/chị muốn nói với em",
-  flipHint: "👆 Chạm để lật",
-  // front: mặt trước (ngắn) – back: mặt sau (tối đa ~25 chữ)
-  wishes: [
-    { icon: "🌷", front: "Em là niềm vui", back: "Nhà mình ồn ào và vui hơn hẳn từ khi có em. Cảm ơn em đã đến." },
-    { icon: "💪", front: "Cứ mạnh dạn", back: "Thích gì thì cứ thử. Sai thì làm lại, đã có anh/chị chống lưng." },
-    { icon: "🐱", front: "Đừng quên nghỉ ngơi", back: "Học vừa thôi, ngủ đủ giấc, ôm mèo nhiều vào. Sức khỏe là số một nha." },
-    { icon: "🧋", front: "Một lời hứa", back: "Năm nay anh/chị bao trà sữa mỗi khi em được điểm cao. Thật đấy!" },
-  ],
-
-  /* ---------- 8. PHẦN KẾT ---------- */
+  /* ---------- 7. PHẦN KẾT ---------- */
   ending: {
     title: "Sinh nhật vui vẻ nhé!",
     // signature: dòng chữ ký dưới "Sinh nhật vui vẻ nhé!" – để trống thì không hiện
@@ -103,14 +90,14 @@ Chúc em tuổi mới thêm nhiều niềm vui mới và ngày càng học giỏ
     contactLink: "",
   },
 
-  /* ---------- 9. XEM TRƯỚC KHI GỬI LINK (Messenger/Zalo) ----------
+  /* ---------- 8. XEM TRƯỚC KHI GỬI LINK (Messenger/Zalo) ----------
      Phần này không tự đổi trên trang: khi bạn sửa, báo Claude để cập nhật vào index.html. */
   linkPreview: {
     title: "🎁 Quà!",
     description: "Chạm để mở quà nhé 💖",
   },
 
-  /* ---------- 10. NHẠC NỀN (tùy chọn) ----------
+  /* ---------- 9. NHẠC NỀN (tùy chọn) ----------
      Bỏ file mp3 vào thư mục music/ rồi ghi đường dẫn, ví dụ "music/birthday.mp3". */
   music: "",
 };

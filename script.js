@@ -43,7 +43,6 @@
   $("#ribbonSvg").setAttribute("aria-label", T("greeting.ribbon"));
   $("#paperSign").textContent = T("letter.signature");
   $("#endingSign").textContent = T("ending.signature");
-  $("#wishesTitle").textContent = T("wishesTitle");
   $("#giftBtn").setAttribute("aria-label", T("gift.hint"));
   $("#envelope").setAttribute("aria-label", T("letter.hint"));
 
@@ -464,11 +463,13 @@
     fig.style.setProperty("--tilt", `${i % 2 ? 2.5 : -2.5}deg`);
     fig.setAttribute("role", "button");
     fig.tabIndex = 0;
-    fig.setAttribute("aria-label", `Phóng to ảnh: ${p.caption || ""}`);
+    fig.setAttribute("aria-label", p.caption ? `Phóng to ảnh: ${fill(p.caption)}` : `Phóng to ảnh ${i + 1}`);
     fig.appendChild(photoNode(p));
-    const cap = document.createElement("figcaption");
-    cap.textContent = p.caption || "";
-    fig.appendChild(cap);
+    if (p.caption) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = fill(p.caption);
+      fig.appendChild(cap);
+    } else fig.classList.add("no-caption");
     fig.addEventListener("click", () => openLightbox(p));
     fig.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(p); } });
     carousel.appendChild(fig);
@@ -490,9 +491,11 @@
     const fig = $("#lightboxFigure");
     fig.innerHTML = "";
     fig.appendChild(photoNode(p, true));
-    const cap = document.createElement("figcaption");
-    cap.textContent = p.caption || "";
-    fig.appendChild(cap);
+    if (p.caption) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = fill(p.caption);
+      fig.appendChild(cap);
+    }
     if (typeof lightbox.showModal === "function") lightbox.showModal();
   }
   $("#lightboxClose").addEventListener("click", () => lightbox.close());
@@ -541,35 +544,11 @@
     body.setAttribute("aria-live", "off");
     $("#skipBtn").hidden = true;
     $("#paperSign").classList.add("is-in");
-    showWishes();
+    showEnding();
   }
   $("#skipBtn").addEventListener("click", finishLetter);
 
-  function showWishes() {
-    const grid = $("#wishGrid");
-    const list = Array.isArray(C.wishes) ? C.wishes : [];
-    list.forEach((w, i) => {
-      const card = document.createElement("button");
-      card.className = "wish-card";
-      card.setAttribute("aria-label", `${fill(w.front)}. ${T("flipHint")}`);
-      card.innerHTML = `
-        ${i === 0 ? '<span class="wish-hint" aria-hidden="true"></span>' : ""}
-        <span class="wish-inner">
-          <span class="wish-face wish-front"><span class="wish-icon" aria-hidden="true"></span><span class="wish-label"></span></span>
-          <span class="wish-face wish-back"></span>
-        </span>`;
-      card.querySelector(".wish-icon").textContent = w.icon || "💖";
-      card.querySelector(".wish-label").textContent = fill(w.front);
-      if (i === 0) card.querySelector(".wish-hint").textContent = T("flipHint");
-      card.querySelector(".wish-back").textContent = fill(w.back);
-      card.addEventListener("click", () => {
-        const f = card.classList.toggle("is-flipped");
-        grid.classList.add("has-flipped");
-        card.setAttribute("aria-label", f ? fill(w.back) : `${fill(w.front)}. ${T("flipHint")}`);
-      });
-      grid.appendChild(card);
-    });
-    $("#wishesBlock").hidden = false;
+  function showEnding() {
     const ending = $("#ending");
     ending.hidden = false;
     let launched = false;

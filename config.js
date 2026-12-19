@@ -14,7 +14,7 @@ window.BIRTHDAY_CONFIG = {
   name: "Khánh Huyền",              // tên em gái
   age: 20,                          // tuổi mới (chỉ ghi số)
   birthday: "19/12/2006",           // ngày sinh nhật
-  sender: "Anh/Chị của em",         // người gửi
+  sender: "anh Hiếu giấu tên",      // người gửi
   pageTitle: "Chúc mừng sinh nhật Em Toi 🎂",   // chữ trên tab trình duyệt
 
   /* ---------- 2. MÀN MỞ QUÀ ---------- */

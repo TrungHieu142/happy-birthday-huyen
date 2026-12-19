@@ -109,8 +109,6 @@ img { display: block; max-width: 100%; }
 .m1 { top: 12%; right: 14%; width: 26px; height: 26px; }
 .l1 { top: 10%; left: 12%; }
 
-.lock { top: calc(64px + var(--safe-top)); right: 10px; width: 66px; height: 77px; transform: rotate(14deg); filter: drop-shadow(0 8px 14px rgba(110, 127, 217, .35)); animation: sway 5s ease-in-out infinite; }
-.lock--letter { top: auto; bottom: 6%; right: auto; left: 10px; width: 52px; height: 61px; }
 @keyframes sway { 50% { transform: rotate(4deg) translateY(-6px); } }
 
 .mini-gift { bottom: 7%; left: 10px; width: 72px; height: 78px; overflow: visible; filter: drop-shadow(0 10px 12px rgba(217, 80, 122, .28)); transform: rotate(-8deg); }

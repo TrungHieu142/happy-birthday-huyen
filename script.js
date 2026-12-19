@@ -6,7 +6,13 @@
   const age = Number(C.age) || 1;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s) => document.querySelector(s);
-  const fill = (s) => String(s || "").replaceAll("{name}", name).replaceAll("{age}", age);
+  const fill = (s) => String(s ?? "")
+    .replaceAll("{name}", name)
+    .replaceAll("{age}", age)
+    .replaceAll("{birthday}", C.birthday || "")
+    .replaceAll("{sender}", C.sender || "");
+  // Lấy chữ theo đường dẫn, ví dụ T("cake.title")
+  const T = (path) => fill(path.split(".").reduce((o, k) => (o == null ? o : o[k]), C));
 
   /* ---------- Toast ---------- */
   let toastTimer;
@@ -30,18 +36,34 @@
   }
 
   /* ---------- Nội dung từ config ---------- */
-  document.title = `Chúc mừng sinh nhật ${name} 🎂`;
+  document.title = T("pageTitle");
   document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = name));
-  $("#dateChip").textContent = C.birthday || "";
-  $("#ribbonText").textContent = fill(C.ribbon || "Chúc mừng sinh nhật em!");
-  $("#ribbonSvg").setAttribute("aria-label", fill(C.ribbon || "Chúc mừng sinh nhật em!"));
-  $("#paperSign").textContent = `– ${C.sender || ""} –`;
-  $("#endingSign").textContent = `Thương em, ${C.sender || ""} 💖`;
-  $("#wishesTitle").textContent = `Điều ${C.senderPronoun || "anh/chị"} muốn nói với em`;
+  document.querySelectorAll("[data-text]").forEach((el) => (el.textContent = T(el.dataset.text)));
+  $("#ribbonText").textContent = T("greeting.ribbon");
+  $("#ribbonSvg").setAttribute("aria-label", T("greeting.ribbon"));
+  $("#paperSign").textContent = T("letter.signature");
+  $("#endingSign").textContent = T("ending.signature");
+  $("#wishesTitle").textContent = T("wishesTitle");
+  $("#giftBtn").setAttribute("aria-label", T("gift.hint"));
+  $("#envelope").setAttribute("aria-label", T("letter.hint"));
+
+  // Nhãn tuổi: chèn ô số đếm vào chỗ {age}
+  const chip = $("#ageChip");
+  const ageTpl = String(C.greeting?.ageChip ?? "🎂 Tròn {age} tuổi").split("{age}");
+  ageTpl.forEach((part, i) => {
+    chip.append(fill(part));
+    if (i < ageTpl.length - 1) {
+      const n = document.createElement("span");
+      n.className = "age-number";
+      n.textContent = "0";
+      if (!$("#ageNumber")) n.id = "ageNumber";
+      chip.append(n);
+    }
+  });
 
   // Tiêu đề tách từng chữ để hiện dần
   const headline = $("#headline");
-  const titleText = fill(C.title || "Happy Birthday");
+  const titleText = T("greeting.title");
   headline.setAttribute("aria-label", `${titleText} ${name}!`);
   function splitWords(el, text, startDelay) {
     let i = 0;
@@ -102,7 +124,7 @@
   }
   musicBtn.addEventListener("click", () => {
     // Khi bài hát YouTube đã bắt đầu, nút nhạc điều khiển bài hát đó
-    if (songStarted && yt && ytReady) {
+    if (songStarted && !songDone && yt && ytReady) {
       if (songPlaying) yt.pauseVideo(); else yt.playVideo();
       return;
     }
@@ -111,26 +133,23 @@
   });
 
   /* ---------- Bài hát YouTube khi thổi nến ---------- */
+  // Phát ẩn (không hiện khung video), tự nhỏ dần rồi tắt sau `duration` giây.
   const song = C.song || {};
-  const songCard = $("#songCard");
-  let yt = null, ytReady = false, songStarted = false, songPlaying = false;
+  const songStart = Number(song.start) || 0;
+  const songLength = Number(song.duration) || 30;
+  let yt = null, ytReady = false, songStarted = false, songPlaying = false, songDone = false, songTimer = null;
   if (song.youtubeId) {
-    $("#songTitle").textContent = song.title || "Bài hát mừng sinh nhật";
     window.onYouTubeIframeAPIReady = () => {
       yt = new window.YT.Player("ytPlayer", {
-        width: 128, height: 72, videoId: song.youtubeId,
-        playerVars: { playsinline: 1, rel: 0, start: Number(song.start) || 0, modestbranding: 1 },
+        width: 200, height: 113, videoId: song.youtubeId,
+        playerVars: { playsinline: 1, rel: 0, start: songStart, controls: 0, disablekb: 1 },
         events: {
-          onReady: () => { ytReady = true; if (songStarted) yt.playVideo(); },
+          onReady: () => { ytReady = true; if (songStarted && !songDone) yt.playVideo(); },
           onStateChange: (e) => {
             songPlaying = e.data === window.YT.PlayerState.PLAYING;
-            songCard.classList.toggle("is-playing", songPlaying);
-            if (songStarted) setMusicUI(songPlaying);
+            if (songStarted && !songDone) setMusicUI(songPlaying);
           },
-          onError: () => {
-            toast("Không phát được bài hát trên trang này, mở YouTube để nghe nhé 🎵");
-            setTimeout(() => window.open(`https://www.youtube.com/watch?v=${song.youtubeId}`, "_blank", "noopener"), 1200);
-          },
+          onError: () => { songDone = true; musicBtn.hidden = true; },
         },
       });
     };
@@ -138,17 +157,29 @@
     tag.src = "https://www.youtube.com/iframe_api";
     tag.async = true;
     document.head.appendChild(tag);
-  } else {
-    songCard.hidden = true;
   }
   function startSong() {
     if (!song.youtubeId || songStarted) return;
     songStarted = true;
     audio.pause();
-    songCard.classList.add("is-on");
-    songCard.setAttribute("aria-hidden", "false");
     musicBtn.hidden = false;
-    if (ytReady) yt.playVideo();
+    if (ytReady) { yt.setVolume(100); yt.playVideo(); }
+    // Theo dõi thời gian phát thật (không tính lúc tạm dừng)
+    songTimer = setInterval(() => {
+      if (!ytReady || songDone) return;
+      const played = yt.getCurrentTime() - songStart;
+      if (played >= songLength - 3) {
+        const left = Math.max(0, songLength - played);
+        yt.setVolume(Math.round((left / 3) * 100));   // nhỏ dần trong 3 giây cuối
+      }
+      if (played >= songLength) stopSong();
+    }, 250);
+  }
+  function stopSong() {
+    songDone = true;
+    clearInterval(songTimer);
+    if (yt && ytReady) yt.stopVideo();
+    musicBtn.hidden = true;
   }
 
   /* ---------- Chương 1: mở quà ---------- */
@@ -158,7 +189,7 @@
     if (opened) return;
     opened = true;
     giftBtn.classList.add("is-open");
-    $("#giftHint").textContent = "Món quà là… 💝";
+    $("#giftHint").textContent = T("gift.opened");
     playMusic();
     burst();
     setTimeout(() => {
@@ -302,9 +333,9 @@
   function onAllOut() {
     startSong();
     stopMic();
-    $("#wishDone").textContent = "Điều ước đã được gửi đi ✨";
+    $("#wishDone").textContent = T("cake.done");
     $("#wishDone").classList.add("is-in");
-    $("#cakeSub").textContent = "Giờ thì cùng xem lại vài kỷ niệm nhé!";
+    $("#cakeSub").textContent = T("cake.afterSubtitle");
     $("#blowBtn").hidden = true;
     $("#micBtn").hidden = true;
     burst();
@@ -319,10 +350,10 @@
     try {
       micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
-      toast("Không mở được micro, em chạm vào nến cũng được nhé!");
+      toast(T("cake.micError"));
       return;
     }
-    micBtn.textContent = "🎤 Đang nghe… thổi mạnh vào micro";
+    micBtn.textContent = T("cake.micListening");
     micCtx = new (window.AudioContext || window.webkitAudioContext)();
     const src = micCtx.createMediaStreamSource(micStream);
     const an = micCtx.createAnalyser();
@@ -351,7 +382,7 @@
     micStream = null;
     cancelAnimationFrame(micRaf);
     if (micCtx) micCtx.close();
-    micBtn.textContent = "🎤 Thổi thật";
+    micBtn.textContent = T("cake.micButton");
   }
 
   /* ---------- Chương 4: ảnh ---------- */
@@ -424,7 +455,7 @@
   const envelope = $("#envelope");
   const paper = $("#paper");
   const body = $("#paperBody");
-  const letterText = fill(C.letter);
+  const letterText = T("letter.body");
   let typing = null, letterDone = false;
 
   envelope.addEventListener("click", () => {
@@ -473,20 +504,21 @@
     list.forEach((w, i) => {
       const card = document.createElement("button");
       card.className = "wish-card";
-      card.setAttribute("aria-label", `${w.front}. Chạm để lật`);
+      card.setAttribute("aria-label", `${fill(w.front)}. ${T("flipHint")}`);
       card.innerHTML = `
-        ${i === 0 ? '<span class="wish-hint" aria-hidden="true">👆 Chạm để lật</span>' : ""}
+        ${i === 0 ? '<span class="wish-hint" aria-hidden="true"></span>' : ""}
         <span class="wish-inner">
           <span class="wish-face wish-front"><span class="wish-icon" aria-hidden="true"></span><span class="wish-label"></span></span>
           <span class="wish-face wish-back"></span>
         </span>`;
       card.querySelector(".wish-icon").textContent = w.icon || "💖";
-      card.querySelector(".wish-label").textContent = w.front || "";
-      card.querySelector(".wish-back").textContent = w.back || "";
+      card.querySelector(".wish-label").textContent = fill(w.front);
+      if (i === 0) card.querySelector(".wish-hint").textContent = T("flipHint");
+      card.querySelector(".wish-back").textContent = fill(w.back);
       card.addEventListener("click", () => {
         const f = card.classList.toggle("is-flipped");
         grid.classList.add("has-flipped");
-        card.setAttribute("aria-label", f ? w.back : `${w.front}. Chạm để lật`);
+        card.setAttribute("aria-label", f ? fill(w.back) : `${fill(w.front)}. ${T("flipHint")}`);
       });
       grid.appendChild(card);
     });
@@ -521,13 +553,13 @@
 
   /* ---------- Nút kết ---------- */
   $("#thanksBtn").addEventListener("click", async () => {
-    const msg = C.thankYouMessage || "Em cảm ơn nhiều lắm! 💖";
+    const msg = T("ending.thankYouMessage");
     if (navigator.share) {
       try { await navigator.share({ text: msg }); return; } catch { /* người dùng đóng hộp chia sẻ */ }
     }
-    try { await navigator.clipboard.writeText(msg); toast("Đã sao chép lời cảm ơn, dán vào tin nhắn nhé 💌"); }
+    try { await navigator.clipboard.writeText(msg); toast(T("ending.copiedToast")); }
     catch { toast(msg); }
-    if (C.contactLink) setTimeout(() => window.open(C.contactLink, "_blank", "noopener"), 700);
+    const link = C.ending?.contactLink; if (link) setTimeout(() => window.open(link, "_blank", "noopener"), 700);
   });
 
   $("#replayBtn").addEventListener("click", () => {

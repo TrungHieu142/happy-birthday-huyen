@@ -333,30 +333,9 @@ body.locked .progress { opacity: 0; pointer-events: none; }
 .wish-done { min-height: 1.65em; font-weight: 800; color: var(--primary-strong); font-size: var(--fs-md); opacity: 0; transform: translateY(8px); transition: .5s var(--ease); }
 .wish-done.is-in { opacity: 1; transform: none; }
 
-/* Thẻ bài hát (hiện khi thổi nến) */
-.song-card {
-  width: 100%; max-width: 340px;
-  display: flex; align-items: center; gap: 12px;
-  padding: 0 10px; border-radius: 18px;
-  background: rgba(255, 255, 255, .8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 10px 24px rgba(63, 111, 181, .18);
-  max-height: 0; opacity: 0; overflow: hidden;
-  transition: max-height .6s var(--ease), opacity .6s var(--ease), padding .6s var(--ease);
-  text-align: left;
-}
-.song-card.is-on { max-height: 140px; opacity: 1; padding: 10px; }
-.song-player { flex: 0 0 128px; height: 72px; border-radius: 10px; overflow: hidden; background: #1d1d2b; }
-.song-player iframe { width: 128px; height: 72px; display: block; }
-.song-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.song-label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-strong); }
-.song-title { font-size: var(--fs-xs); font-weight: 800; line-height: 1.35; color: var(--blue-deep); }
-.song-eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; flex-shrink: 0; }
-.song-eq i { width: 4px; height: 30%; border-radius: 2px; background: var(--primary); }
-.song-card.is-playing .song-eq i { animation: eq .9s ease-in-out infinite; }
-.song-eq i:nth-child(2) { animation-delay: -.3s; }
-.song-eq i:nth-child(3) { animation-delay: -.6s; }
-.song-eq i:nth-child(4) { animation-delay: -.15s; }
-@keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+/* Trình phát YouTube ẩn – chỉ lấy tiếng */
+.yt-hidden { position: fixed; left: 0; bottom: 0; width: 200px; height: 113px; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.yt-hidden iframe { width: 200px; height: 113px; }
 
 /* ============================================================
    Chương 4 – Memories

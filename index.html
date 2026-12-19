@@ -133,14 +133,14 @@
       <svg class="deco spark s2" aria-hidden="true"><use href="#sparkle-pink" /></svg>
       <svg class="deco spark s3" aria-hidden="true"><use href="#sparkle" /></svg>
       <div class="gift-wrap">
-        <p class="eyebrow">Một món quà nhỏ dành cho</p>
+        <p class="eyebrow" data-text="gift.eyebrow"></p>
         <p class="gift-name" data-name></p>
         <button class="gift" id="giftBtn" aria-label="Chạm để mở quà">
           <span class="gift-glow" aria-hidden="true"></span>
           <span class="gift-lid" aria-hidden="true"><span class="gift-bow"></span></span>
           <span class="gift-box" aria-hidden="true"></span>
         </button>
-        <p class="gift-hint" id="giftHint">Chạm để mở quà 🎁</p>
+        <p class="gift-hint" id="giftHint" data-text="gift.hint"></p>
       </div>
     </section>
 
@@ -176,8 +176,8 @@
         </svg>
       </div>
 
-      <p class="age-chip reveal">🎂 Tròn <span class="age-number" id="ageNumber">0</span> tuổi · <span id="dateChip"></span></p>
-      <p class="scroll-cue reveal" aria-hidden="true">Cuộn xuống ↓</p>
+      <p class="age-chip reveal" id="ageChip"></p>
+      <p class="scroll-cue reveal" aria-hidden="true" data-text="greeting.scrollCue"></p>
     </section>
 
     <!-- Chương 3: Thổi nến -->
@@ -185,25 +185,15 @@
       <svg class="deco cloud cloud--side-r" aria-hidden="true"><use href="#cloud" /></svg>
       <svg class="deco spark c1" aria-hidden="true"><use href="#sparkle" /></svg>
       <svg class="deco spark c2" aria-hidden="true"><use href="#sparkle-pink" /></svg>
-      <h2 class="section-title reveal">Ước một điều đi nào</h2>
-      <p class="section-sub reveal" id="cakeSub">Nhắm mắt, ước thầm, rồi chạm vào từng ngọn nến để thổi tắt.</p>
+      <h2 class="section-title reveal" data-text="cake.title"></h2>
+      <p class="section-sub reveal" id="cakeSub" data-text="cake.subtitle"></p>
       <div class="cake-stage reveal">
         <svg class="cake-svg" id="cakeSvg" viewBox="0 0 320 280" role="img" aria-label="Bánh sinh nhật có nến"></svg>
       </div>
       <p class="wish-done" id="wishDone" aria-live="polite"></p>
-      <div class="song-card" id="songCard" aria-hidden="true">
-        <div class="song-player"><div id="ytPlayer"></div></div>
-        <div class="song-meta">
-          <span class="song-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <div>
-            <p class="song-label">Đang phát</p>
-            <p class="song-title" id="songTitle"></p>
-          </div>
-        </div>
-      </div>
       <div class="cake-actions reveal">
-        <button class="btn btn--primary" id="blowBtn">Thổi nến 🌬️</button>
-        <button class="btn btn--ghost btn--small" id="micBtn">🎤 Thổi thật</button>
+        <button class="btn btn--primary" id="blowBtn" data-text="cake.blowButton"></button>
+        <button class="btn btn--ghost btn--small" id="micBtn" data-text="cake.micButton"></button>
       </div>
     </section>
 
@@ -211,8 +201,8 @@
     <section class="chapter chapter--memories" id="memories">
       <svg class="deco cloud cloud--side-l" aria-hidden="true"><use href="#cloud" /></svg>
       <svg class="deco spark m1" aria-hidden="true"><use href="#sparkle" /></svg>
-      <h2 class="section-title reveal">Những ngày đã qua</h2>
-      <p class="section-sub reveal">Vuốt sang để xem, chạm để phóng to.</p>
+      <h2 class="section-title reveal" data-text="memories.title"></h2>
+      <p class="section-sub reveal" data-text="memories.subtitle"></p>
       <div class="carousel reveal" id="carousel" tabindex="0" aria-label="Ảnh kỷ niệm"></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </section>
@@ -221,7 +211,7 @@
     <section class="chapter chapter--letter" id="letter">
       <svg class="deco lock lock--letter" aria-hidden="true"><use href="#lockheart" /></svg>
       <svg class="deco spark l1" aria-hidden="true"><use href="#sparkle-pink" /></svg>
-      <h2 class="section-title reveal">Có thư cho em 💌</h2>
+      <h2 class="section-title reveal" data-text="letter.title"></h2>
 
       <button class="envelope reveal" id="envelope" aria-label="Chạm để mở thư">
         <span class="env-back" aria-hidden="true"></span>
@@ -229,10 +219,10 @@
         <span class="env-front" aria-hidden="true"></span>
         <span class="env-seal" aria-hidden="true">💗</span>
       </button>
-      <p class="env-hint reveal" id="envHint">Chạm để mở thư</p>
+      <p class="env-hint reveal" id="envHint" data-text="letter.hint"></p>
 
       <article class="paper" id="paper" hidden>
-        <button class="skip-btn" id="skipBtn">Hiện hết</button>
+        <button class="skip-btn" id="skipBtn" data-text="letter.skipButton"></button>
         <div class="paper-body" id="paperBody" aria-live="off"></div>
         <p class="paper-sign" id="paperSign"></p>
       </article>
@@ -244,11 +234,11 @@
 
       <footer class="ending" id="ending" hidden>
         <div class="balloons" id="balloons" aria-hidden="true"></div>
-        <p class="ending-big">Sinh nhật vui vẻ nhé!</p>
+        <p class="ending-big" data-text="ending.title"></p>
         <p class="ending-sign" id="endingSign"></p>
         <div class="ending-actions">
-          <button class="btn btn--primary" id="thanksBtn">Gửi lời cảm ơn 💌</button>
-          <button class="btn btn--ghost" id="replayBtn">Xem lại từ đầu ↺</button>
+          <button class="btn btn--primary" id="thanksBtn" data-text="ending.thanksButton"></button>
+          <button class="btn btn--ghost" id="replayBtn" data-text="ending.replayButton"></button>
         </div>
       </footer>
     </section>
@@ -261,5 +251,8 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Trình phát YouTube ẩn: chỉ phát tiếng khi thổi nến -->
+  <div class="yt-hidden" aria-hidden="true"><div id="ytPlayer"></div></div>
 </body>
 </html>

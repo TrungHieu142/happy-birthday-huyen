@@ -3,8 +3,8 @@
 Trang web tĩnh (HTML/CSS/JS thuần), chạy trên GitHub Pages.
 
 ## Sửa nội dung
-Mở file `config.js`, sửa tên, tuổi, ngày sinh, lời chúc, các thẻ "điều muốn nói", ảnh và nhạc.
-Trong lá thư có thể viết `{name}` và `{age}` để tự điền tên và tuổi.
+Mọi chữ trên trang nằm trong `config.js`, chia theo từng màn (mở quà, màn chào, thổi nến, kỷ niệm, lá thư, thẻ lật, phần kết).
+Viết `{name}`, `{age}`, `{birthday}`, `{sender}` ở bất kỳ đâu để tự điền. Riêng mục `linkPreview` cần chép sang thẻ `og:` trong `index.html`.
 
 ## Thêm ảnh
 1. Nén ảnh sang WebP, mỗi ảnh dưới 300KB (ví dụ dùng https://squoosh.app, chọn WebP, chất lượng 75, chiều rộng 1000px).
@@ -12,9 +12,9 @@ Trong lá thư có thể viết `{name}` và `{age}` để tự điền tên và
 3. Khai báo trong mảng `photos` của `config.js`, kèm chú thích. Ảnh dọc tỉ lệ 4:5 là đẹp nhất.
 
 ## Bài hát khi thổi nến
-Khi em bấm "Thổi nến" (hoặc chạm tắt hết nến), trang phát bài hát YouTube khai báo trong mục `song` của `config.js`
-qua trình phát nhúng của YouTube. Đổi bài: thay `youtubeId` bằng mã sau `watch?v=` trong link YouTube.
-Nếu video chặn nhúng, trang sẽ báo và mở YouTube để nghe.
+Khi em bấm "Thổi nến" (hoặc chạm tắt hết nến), trang phát ẩn bài hát YouTube trong mục `song` của `config.js`,
+nhỏ dần rồi tự tắt sau `duration` giây (mặc định 30). Đổi bài: thay `youtubeId` bằng mã sau `watch?v=` trong link YouTube.
+Nếu video chặn nhúng thì trang bỏ qua nhạc.
 
 ## Thêm nhạc nền
 Đặt file mp3 vào thư mục `music/` và ghi đường dẫn vào `music` trong `config.js`, ví dụ `"music/birthday.mp3"`.

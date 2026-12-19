@@ -1,32 +1,78 @@
 /*
- * ============================================================
- *  FILE CẤU HÌNH – chỉ cần sửa file này để đổi nội dung trang.
- *  Lưu ý: giữ nguyên dấu ngoặc kép "..." và dấu phẩy cuối dòng.
- * ============================================================
+ * ================================================================
+ *  NỘI DUNG TRANG – mọi chữ hiện trên trang đều nằm trong file này.
+ *
+ *  Cách sửa: chỉ đổi chữ bên trong dấu "..." hoặc `...`.
+ *  Giữ nguyên tên mục bên trái dấu hai chấm và dấu phẩy cuối dòng.
+ *
+ *  Chữ tự thay: viết {name}, {age}, {birthday}, {sender} ở bất kỳ đâu,
+ *  trang sẽ thay bằng tên, tuổi, ngày sinh, người gửi ở mục 1.
+ * ================================================================
  */
 window.BIRTHDAY_CONFIG = {
-  // Tên em gái (hiện ở lời chào và tiêu đề trang)
-  name: "Na",
+  /* ---------- 1. THÔNG TIN CHÍNH ---------- */
+  name: "Na",                       // tên em gái
+  age: 18,                          // tuổi mới (chỉ ghi số)
+  birthday: "20/12/2026",           // ngày sinh nhật
+  sender: "Anh/Chị của em",         // người gửi
+  pageTitle: "Chúc mừng sinh nhật {name} 🎂",   // chữ trên tab trình duyệt
 
-  // Tuổi mới (số). Từ 1–10: vẽ đúng số nến; trên 10: dùng nến hình chữ số.
-  age: 18,
+  /* ---------- 2. MÀN MỞ QUÀ ---------- */
+  gift: {
+    eyebrow: "Một món quà nhỏ dành cho",
+    hint: "Chạm để mở quà 🎁",
+    opened: "Món quà là… 💝",
+  },
 
-  // Ngày sinh nhật (chỉ để hiển thị)
-  birthday: "20/12/2026",
+  /* ---------- 3. MÀN CHÀO ---------- */
+  greeting: {
+    title: "Happy Birthday",
+    ribbon: "Chúc mừng sinh nhật em!",
+    ageChip: "🎂 Tròn {age} tuổi · {birthday}",
+    scrollCue: "Cuộn xuống ↓",
+  },
 
-  // Dòng chữ lớn ở màn hình chào và dòng chữ trên dải ruy băng
-  title: "Happy Birthday",
-  ribbon: "Chúc mừng sinh nhật em!",
+  /* ---------- 4. THỔI NẾN ---------- */
+  cake: {
+    title: "Ước một điều đi nào",
+    subtitle: "Nhắm mắt, ước thầm, rồi chạm vào từng ngọn nến để thổi tắt.",
+    blowButton: "Thổi nến 🌬️",
+    micButton: "🎤 Thổi thật",
+    micListening: "🎤 Đang nghe… thổi mạnh vào micro",
+    micError: "Không mở được micro, em chạm vào nến cũng được nhé!",
+    done: "Điều ước đã được gửi đi ✨",
+    afterSubtitle: "Giờ thì cùng xem lại vài kỷ niệm nhé!",
+  },
 
-  // Người gửi – hiện ở chữ ký cuối thư
-  sender: "Anh/Chị của em",
+  // Bài hát phát khi thổi nến (YouTube). youtubeId là đoạn sau "watch?v=" trong link.
+  // start: giây bắt đầu; duration: phát bao nhiêu giây rồi tự tắt. youtubeId: "" để tắt nhạc.
+  song: {
+    youtubeId: "Wu8NeFXaoOc",
+    start: 0,
+    duration: 30,
+  },
 
-  // Cách xưng hô dùng trong tiêu đề "Điều ... muốn nói với em"
-  senderPronoun: "anh/chị",
+  /* ---------- 5. KỶ NIỆM ---------- */
+  memories: {
+    title: "Những ngày đã qua",
+    subtitle: "Vuốt sang để xem, chạm để phóng to.",
+  },
+  // Ảnh: bỏ vào thư mục images/. Chưa có ảnh thì trang hiện biểu tượng emoji thay thế.
+  photos: [
+    { src: "images/1.webp", caption: "Ngày đầu tiên đi học 🎒", emoji: "🎒" },
+    { src: "images/2.webp", caption: "Chuyến đi biển năm ấy 🌊", emoji: "🌊" },
+    { src: "images/3.webp", caption: "Bé mèo đầu tiên của em 🐱", emoji: "🐱" },
+    { src: "images/4.webp", caption: "Sinh nhật năm ngoái 🎂", emoji: "🎂" },
+  ],
 
-  // Lá thư tay (khoảng 120–180 từ). Xuống dòng bằng cách Enter bình thường.
-  // Có thể viết {name} và {age}, trang sẽ tự thay bằng tên và tuổi ở trên.
-  letter: `Gửi {name} – cô em gái đáng yêu nhất (và cũng ăn vặt nhiều nhất) nhà mình,
+  /* ---------- 6. LÁ THƯ ---------- */
+  letter: {
+    title: "Có thư cho em 💌",
+    hint: "Chạm để mở thư",
+    skipButton: "Hiện hết",
+    signature: "– {sender} –",
+    // Nội dung thư: xuống dòng bằng Enter bình thường.
+    body: `Gửi {name} – cô em gái đáng yêu nhất (và cũng ăn vặt nhiều nhất) nhà mình,
 
 Mới ngày nào em còn giành remote TV với anh/chị, vậy mà hôm nay đã tròn {age} tuổi rồi. Nhanh thật đấy!
 
@@ -35,8 +81,12 @@ Cảm ơn em vì đã luôn là đứa em lém lỉnh, hay cười và thỉnh t
 Tuổi mới, anh/chị chúc em luôn khỏe mạnh, học hành suôn sẻ, gặp toàn người tốt và đủ dũng cảm để theo đuổi những điều em thích. Nếu có lúc mệt mỏi, nhớ rằng nhà mình luôn ở đây, và anh/chị luôn đứng về phía em.
 
 Thương em nhiều lắm. Sinh nhật vui vẻ nhé! 🎂`,
+  },
 
-  // 3–5 điều muốn nói (mặt trước: tiêu đề ngắn, mặt sau: tối đa ~25 từ)
+  /* ---------- 7. THẺ LẬT "ĐIỀU MUỐN NÓI" ---------- */
+  wishesTitle: "Điều anh/chị muốn nói với em",
+  flipHint: "👆 Chạm để lật",
+  // front: mặt trước (ngắn) – back: mặt sau (tối đa ~25 chữ)
   wishes: [
     { icon: "🌷", front: "Em là niềm vui", back: "Nhà mình ồn ào và vui hơn hẳn từ khi có em. Cảm ơn em đã đến." },
     { icon: "💪", front: "Cứ mạnh dạn", back: "Thích gì thì cứ thử. Sai thì làm lại, đã có anh/chị chống lưng." },
@@ -44,32 +94,27 @@ Thương em nhiều lắm. Sinh nhật vui vẻ nhé! 🎂`,
     { icon: "🧋", front: "Một lời hứa", back: "Năm nay anh/chị bao trà sữa mỗi khi em được điểm cao. Thật đấy!" },
   ],
 
-  // Ảnh kỷ niệm: bỏ ảnh vào thư mục images/ rồi khai báo ở đây.
-  // Nếu chưa có ảnh, trang sẽ hiện khung minh họa thay thế.
-  photos: [
-    { src: "images/1.webp", caption: "Ngày đầu tiên đi học 🎒", emoji: "🎒" },
-    { src: "images/2.webp", caption: "Chuyến đi biển năm ấy 🌊", emoji: "🌊" },
-    { src: "images/3.webp", caption: "Bé mèo đầu tiên của em 🐱", emoji: "🐱" },
-    { src: "images/4.webp", caption: "Sinh nhật năm ngoái 🎂", emoji: "🎂" },
-  ],
-
-  // Bài hát phát khi em thổi nến (video YouTube). Lấy mã video trong link:
-  // youtube.com/watch?v=MÃ_Ở_ĐÂY. Để youtubeId: "" nếu không muốn phát nhạc.
-  // start: giây bắt đầu phát (0 = từ đầu).
-  song: {
-    youtubeId: "Wu8NeFXaoOc",
-    title: "Khúc hát mừng sinh nhật – Phan Đinh Tùng",
-    start: 0,
+  /* ---------- 8. PHẦN KẾT ---------- */
+  ending: {
+    title: "Sinh nhật vui vẻ nhé!",
+    signature: "Thương em, {sender} 💖",
+    thanksButton: "Gửi lời cảm ơn 💌",
+    replayButton: "Xem lại từ đầu ↺",
+    // Tin nhắn em gửi lại khi bấm "Gửi lời cảm ơn", và thông báo sau khi chép
+    thankYouMessage: "Em cảm ơn anh/chị nhiều lắm! Trang web xinh quá, em thương anh/chị 💖",
+    copiedToast: "Đã sao chép lời cảm ơn, dán vào tin nhắn nhé 💌",
+    // (Tùy chọn) link Messenger/Zalo của bạn, ví dụ "https://m.me/ten.cua.ban"
+    contactLink: "",
   },
 
-  // Nhạc nền: bỏ file mp3 vào thư mục music/ rồi ghi đường dẫn, ví dụ "music/birthday.mp3".
-  // Để trống "" thì trang không có nhạc và nút nhạc tự ẩn.
+  /* ---------- 9. XEM TRƯỚC KHI GỬI LINK (Messenger/Zalo) ----------
+     Phần này không tự đổi trên trang: khi bạn sửa, báo Claude để cập nhật vào index.html. */
+  linkPreview: {
+    title: "🎁 Có một món quà sinh nhật dành cho em!",
+    description: "Chạm để mở quà nhé 💖",
+  },
+
+  /* ---------- 10. NHẠC NỀN (tùy chọn) ----------
+     Bỏ file mp3 vào thư mục music/ rồi ghi đường dẫn, ví dụ "music/birthday.mp3". */
   music: "",
-
-  // Tin nhắn mẫu khi em bấm "Gửi lời cảm ơn"
-  thankYouMessage: "Em cảm ơn anh/chị nhiều lắm! Trang web xinh quá, em thương anh/chị 💖",
-
-  // (Tùy chọn) Link Messenger/Zalo của bạn, ví dụ "https://m.me/ten.cua.ban"
-  // hoặc "https://zalo.me/0123456789". Để trống "" nếu không dùng.
-  contactLink: "",
 };

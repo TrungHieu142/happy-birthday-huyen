@@ -70,7 +70,7 @@ window.BIRTHDAY_CONFIG = {
     skipButton: "Hiện hết",
     signature: "– {sender} –",
     // Nội dung thư: xuống dòng bằng Enter bình thường.
-    body: `Chúc chúc –
+    body: `Chúc chúc
 Chúc sinh nhật vui vẻ nghen
 Chúc em tuổi mới thêm nhiều niềm vui mới và ngày càng học giỏi xinh đẹp nhen :)))
  Sinh nhật vui vẻ ! 🎂`,

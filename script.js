@@ -78,6 +78,8 @@
     return startDelay + i * 120;
   }
   const d = splitWords($("#headlineTop"), titleText, 0);
+  // Tên dài (vd "Khánh Huyền") thì thu nhỏ chữ cho nằm gọn một dòng
+  if (name.length > 7) document.querySelectorAll(".headline-name, .gift-name").forEach((n) => n.classList.add("is-long"));
   splitWords($("#headlineName"), `${name}!`, d + 100);
 
   /* ---------- Họa tiết nền ---------- */
@@ -188,14 +190,20 @@
   giftBtn.addEventListener("click", () => {
     if (opened) return;
     opened = true;
-    giftBtn.classList.add("is-open");
-    $("#giftHint").textContent = T("gift.opened");
     playMusic();
-    burst();
+    // Nhịp 1: hộp rung lắc dồn dập; nhịp 2: nắp bật tung, ánh sáng toả ra
+    giftBtn.classList.add("is-opening");
+    const shake = reduceMotion ? 0 : 750;
+    setTimeout(() => {
+      giftBtn.classList.remove("is-opening");
+      giftBtn.classList.add("is-open");
+      $("#giftHint").textContent = T("gift.opened");
+      burst();
+    }, shake);
     setTimeout(() => {
       document.body.classList.remove("locked");
       $("#greeting").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-    }, reduceMotion ? 200 : 1100);
+    }, reduceMotion ? 200 : shake + 1700);
   });
 
   /* ---------- Hiện dần khi cuộn tới ---------- */
@@ -256,33 +264,65 @@
 
   function drawCake() {
     const defs = el("defs", {}, svg);
-    const g1 = el("radialGradient", { id: "flameGrad", cx: "50%", cy: "70%", r: "60%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#FFF7D6" }, g1);
-    el("stop", { offset: "55%", "stop-color": "#F4C95D" }, g1);
-    el("stop", { offset: "100%", "stop-color": "#F08A3C" }, g1);
-    const g2 = el("radialGradient", { id: "glowGrad" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#F4C95D", "stop-opacity": ".55" }, g2);
-    el("stop", { offset: "100%", "stop-color": "#F4C95D", "stop-opacity": "0" }, g2);
+    const grad = (type, id, attrs, stops) => {
+      const g = el(type, { id, ...attrs }, defs);
+      stops.forEach(([o, c, op = 1]) => el("stop", { offset: o, "stop-color": c, "stop-opacity": op }, g));
+    };
+    const H = { x1: 0, y1: 0, x2: 1, y2: 0 }, V = { x1: 0, y1: 0, x2: 0, y2: 1 };
+    grad("linearGradient", "ckPink", H, [[0, "#E98AA6"], [.2, "#FFC2D3"], [.45, "#F9A9BF"], [1, "#D9708F"]]);
+    grad("linearGradient", "ckLav", H, [[0, "#A98DDC"], [.2, "#DCCBFA"], [.45, "#C6AEF0"], [1, "#9478CC"]]);
+    grad("linearGradient", "ckCream", V, [[0, "#FFFFFF"], [1, "#FFEFE6"]]);
+    grad("linearGradient", "ckDrip", V, [[0, "#FFE3EC"], [1, "#FFC4D6"]]);
+    grad("linearGradient", "ckPlate", V, [[0, "#FFFFFF"], [1, "#E9DDE6"]]);
+    grad("linearGradient", "ckNum", V, [[0, "#FFF1C4"], [.5, "#FFD36E"], [1, "#F2A93B"]]);
+    grad("linearGradient", "ckStick", H, [[0, "#F7B6C8"], [.4, "#FFF"], [1, "#E58AA5"]]);
+    grad("radialGradient", "flOuter", { cx: .5, cy: .8, r: .7 }, [[0, "#FFE27A"], [.6, "#FFAA3C"], [1, "#FF6A2B", .85]]);
+    grad("radialGradient", "flInner", { cx: .5, cy: .75, r: .7 }, [[0, "#FFFFFF"], [.5, "#FFF6C8"], [1, "#FFD86A"]]);
+    grad("radialGradient", "flGlow", {}, [[0, "#FFD36E", .6], [.5, "#FFD36E", .18], [1, "#FFD36E", 0]]);
+    grad("radialGradient", "berry", { cx: .35, cy: .3, r: .8 }, [[0, "#FF8A9E"], [.6, "#E5304F"], [1, "#B0173A"]]);
+    const stripes = el("pattern", { id: "ckStripes", width: 12, height: 12, patternUnits: "userSpaceOnUse", patternTransform: "rotate(35)" }, defs);
+    el("rect", { width: 5, height: 12, fill: "#FF7FA2", opacity: ".55" }, stripes);
 
-    // Đĩa
-    el("ellipse", { cx: 160, cy: 262, rx: 150, ry: 14, fill: "#EADDE6" }, svg);
-    el("ellipse", { cx: 160, cy: 258, rx: 140, ry: 12, fill: "#FFFFFF" }, svg);
-    // Tầng dưới
-    el("rect", { x: 40, y: 170, width: 240, height: 88, rx: 18, fill: "#F7A6BB" }, svg);
-    el("rect", { x: 40, y: 222, width: 240, height: 10, fill: "#FFFDF9", opacity: ".7" }, svg);
-    el("path", { d: "M40 188 q0-18 18-18 h204 q18 0 18 18 v6 q-10 14-20 0 q-10 16-22 0 q-12 18-24 0 q-12 14-24 0 q-12 18-24 0 q-12 14-24 0 q-12 18-24 0 q-12 14-24 0 q-12 16-22 0 q-10 14-22 0z", fill: "#FFFDF9" }, svg);
+    // Đế bánh
+    el("ellipse", { cx: 160, cy: 268, rx: 128, ry: 8, fill: "#C2385F", opacity: ".14" }, svg);
+    el("ellipse", { cx: 160, cy: 256, rx: 140, ry: 16, fill: "#E2D2DD" }, svg);
+    el("ellipse", { cx: 160, cy: 252, rx: 140, ry: 15, fill: "url(#ckPlate)" }, svg);
+
+    // Tầng dưới: thân hình trụ có đổ bóng hai bên
+    el("path", { d: "M44 178 V244 A116 12 0 0 0 276 244 V178 Z", fill: "url(#ckPink)" }, svg);
+    el("path", { d: "M44 214 A116 12 0 0 0 276 214 V222 A116 12 0 0 1 44 222 Z", fill: "#FFF5EE", opacity: ".85" }, svg);
+    // kem phủ chảy xuống
+    el("path", { d: "M44 178 A116 13 0 0 0 276 178 V190 q-6 10-12 0 q-4 20-14 0 q-8 8-14 2 q-6 24-16 0 q-8 10-16 2 q-6 18-14 0 q-8 10-16 0 q-6 22-16 2 q-8 8-14 0 q-6 14-14 0 q-8 12-16 0 q-6 20-14 0 q-8 8-14 0 q-6 16-16 0 q-6 10-12 0 Z", fill: "url(#ckCream)" }, svg);
+    el("ellipse", { cx: 160, cy: 178, rx: 116, ry: 13, fill: "#FFFDFB" }, svg);
+    // rắc cốm
+    [[64, 232, "#8D5BD6", 20], [92, 240, "#F4C95D", -30], [126, 234, "#5BB6D6", 40], [196, 240, "#8D5BD6", -20], [232, 232, "#F4C95D", 30], [258, 226, "#5BB6D6", -40], [150, 246, "#E0567A", 10], [210, 210, "#5BB6D6", 60], [74, 206, "#E0567A", -50]]
+      .forEach(([x, y, c, r]) => el("rect", { x: x - 4, y: y - 1.5, width: 8, height: 3, rx: 1.5, fill: c, transform: `rotate(${r} ${x} ${y})` }, svg));
+
     // Tầng trên
-    el("rect", { x: 76, y: 108, width: 168, height: 68, rx: 16, fill: "#C9B3F2" }, svg);
-    el("path", { d: "M76 124 q0-16 16-16 h136 q16 0 16 16 v4 q-10 14-20 0 q-12 16-24 0 q-12 14-24 0 q-12 16-24 0 q-12 14-24 0 q-12 16-24 0 q-10 14-16 0z", fill: "#FFFDF9" }, svg);
-    // Hạt trang trí
-    const dots = [[70, 240, "#E0567A"], [110, 246, "#F4C95D"], [150, 238, "#B79CED"], [190, 246, "#E0567A"], [230, 240, "#F4C95D"], [262, 246, "#B79CED"], [100, 160, "#E0567A"], [160, 166, "#F4C95D"], [220, 160, "#E0567A"]];
-    dots.forEach(([x, y, c]) => el("circle", { cx: x, cy: y, r: 4, fill: c }, svg));
+    el("path", { d: "M86 114 V172 A74 9 0 0 0 234 172 V114 Z", fill: "url(#ckLav)" }, svg);
+    el("path", { d: "M86 114 A74 10 0 0 0 234 114 V124 q-6 8-10 0 q-4 16-12 0 q-6 6-10 0 q-6 18-14 0 q-6 8-12 0 q-4 14-12 0 q-6 8-12 0 q-6 20-14 2 q-6 6-12 0 q-4 12-12 0 q-6 8-10 0 q-6 14-12 0 q-4 6-8 0 Z", fill: "url(#ckDrip)" }, svg);
+    el("ellipse", { cx: 160, cy: 114, rx: 74, ry: 10, fill: "#FFF0F5" }, svg);
+    el("path", { d: "M96 128 q2 24 0 38", stroke: "#fff", "stroke-width": 4, "stroke-linecap": "round", fill: "none", opacity: ".45" }, svg);
+    el("path", { d: "M54 196 q2 26 0 44", stroke: "#fff", "stroke-width": 5, "stroke-linecap": "round", fill: "none", opacity: ".4" }, svg);
+
+    // Hoa kem + dâu quanh mép tầng dưới
+    const rosette = (x, y, s = 1) => {
+      el("circle", { cx: x, cy: y, r: 9 * s, fill: "#FFF7F2" }, svg);
+      el("path", { d: `M${x - 6 * s} ${y} a6 6 0 1 1 6 6 a4 4 0 1 1 -4 -4`, stroke: "#F0D5DC", "stroke-width": 1.6, fill: "none" }, svg);
+    };
+    const berry = (x, y) => {
+      el("path", { d: `M${x} ${y + 9} C ${x - 9} ${y + 2}, ${x - 8} ${y - 7}, ${x} ${y - 6} C ${x + 8} ${y - 7}, ${x + 9} ${y + 2}, ${x} ${y + 9} Z`, fill: "url(#berry)" }, svg);
+      el("path", { d: `M${x - 5} ${y - 6} l3 -4 l2 3 l2 -4 l2 4 l3 -2 l-2 4 Z`, fill: "#4CAF6A" }, svg);
+      [[-3, 0], [2, -2], [0, 4], [3, 3]].forEach(([dx, dy]) => el("circle", { cx: x + dx, cy: y + dy, r: .9, fill: "#FFE7A0" }, svg));
+    };
+    [[60, 182], [84, 187], [108, 190], [134, 191], [186, 191], [212, 190], [236, 187], [260, 182]].forEach(([x, y], i) => (i % 2 ? berry(x, y - 4) : rosette(x, y, .9)));
+    [[100, 117], [120, 121], [200, 121], [220, 117]].forEach(([x, y], i) => (i % 2 ? rosette(x, y, .7) : berry(x, y - 3)));
 
     // Nến
-    const digits = age > 10 ? String(age).split("") : null;
+    const digits = age >= 10 ? String(age).split("") : null;
     const n = digits ? digits.length : age;
-    const span = digits ? 70 : Math.min(140, n * 20);
-    const startX = 160 - span / 2 + (n > 1 ? 0 : span / 2);
+    const span = digits ? 62 * (n - 1) : Math.min(120, (n - 1) * 20);
+    const startX = 160 - span / 2;
     const step = n > 1 ? span / (n - 1) : 0;
     const candles = [];
     for (let i = 0; i < n; i++) {
@@ -290,23 +330,30 @@
       const g = el("g", { class: "candle", tabindex: 0, role: "button", "aria-label": `Ngọn nến ${i + 1}` }, svg);
       let topY;
       if (digits) {
-        const t = el("text", { x, y: 112, "text-anchor": "middle", "font-family": "Nunito, sans-serif", "font-weight": 800, "font-size": 64, fill: "#F4C95D", stroke: "#C2385F", "stroke-width": 3, "paint-order": "stroke" }, g);
-        t.textContent = digits[i];
-        el("rect", { x: x - 1, y: 54, width: 2, height: 10, fill: "#3D2C3E" }, g);
-        topY = 54;
+        const font = { x, y: 122, "text-anchor": "middle", "font-family": "Nunito, sans-serif", "font-weight": 900, "font-size": 72 };
+        const clip = el("clipPath", { id: `numClip${i}` }, defs);
+        el("text", font, clip).textContent = digits[i];
+        el("text", { ...font, fill: "url(#ckNum)", stroke: "#E39A35", "stroke-width": 1.2, "paint-order": "stroke" }, g).textContent = digits[i];
+        el("rect", { x: x - 40, y: 50, width: 80, height: 80, fill: "url(#ckStripes)", "clip-path": `url(#numClip${i})` }, g);
+        el("text", { ...font, x: x - 1.5, y: 120.5, fill: "none", stroke: "#fff", "stroke-width": 1, opacity: ".55" }, g).textContent = digits[i];
+        topY = 64;
+        el("rect", { x: x - 1.2, y: topY, width: 2.4, height: 8, rx: 1, fill: "#3D2C3E" }, g);
       } else {
-        const colors = ["#E0567A", "#F4C95D", "#8D5BD6", "#5BB6D6"];
-        el("rect", { x: x - 5, y: 74, width: 10, height: 38, rx: 3, fill: colors[i % colors.length] }, g);
-        el("rect", { x: x - 5, y: 82, width: 10, height: 5, fill: "#fff", opacity: ".6" }, g);
-        el("rect", { x: x - 5, y: 96, width: 10, height: 5, fill: "#fff", opacity: ".6" }, g);
-        el("rect", { x: x - 1, y: 66, width: 2, height: 8, fill: "#3D2C3E" }, g);
+        el("rect", { x: x - 5, y: 74, width: 10, height: 42, rx: 3, fill: "url(#ckStick)" }, g);
+        for (let k = 0; k < 4; k++) el("path", { d: `M${x - 5} ${80 + k * 10} l10 -5 v4 l-10 5 Z`, fill: "#E0567A", opacity: ".7" }, g);
         topY = 66;
+        el("rect", { x: x - 1, y: topY, width: 2, height: 8, rx: 1, fill: "#3D2C3E" }, g);
       }
-      el("circle", { class: "flame-glow", cx: x, cy: topY - 10, r: 22, fill: "url(#glowGrad)" }, g);
-      el("path", { class: "flame", d: `M${x} ${topY - 26} C ${x + 8} ${topY - 14}, ${x + 7} ${topY - 2}, ${x} ${topY} C ${x - 7} ${topY - 2}, ${x - 8} ${topY - 14}, ${x} ${topY - 26} Z`, fill: "url(#flameGrad)" }, g);
-      el("circle", { class: "smoke", cx: x, cy: topY - 8, r: 6, fill: "#B8A9B6" }, g);
+      el("circle", { class: "flame-glow", cx: x, cy: topY - 12, r: 26, fill: "url(#flGlow)" }, g);
+      const f = el("g", { class: "flame-wrap" }, g);
+      el("path", { d: `M${x} ${topY - 30} C ${x + 3} ${topY - 22}, ${x + 9} ${topY - 14}, ${x + 8} ${topY - 6} C ${x + 7} ${topY + 1}, ${x - 7} ${topY + 1}, ${x - 8} ${topY - 6} C ${x - 9} ${topY - 14}, ${x - 3} ${topY - 22}, ${x} ${topY - 30} Z`, fill: "url(#flOuter)" }, f);
+      el("path", { d: `M${x} ${topY - 20} C ${x + 2} ${topY - 15}, ${x + 5} ${topY - 10}, ${x + 4.5} ${topY - 5} C ${x + 4} ${topY - 1}, ${x - 4} ${topY - 1}, ${x - 4.5} ${topY - 5} C ${x - 5} ${topY - 10}, ${x - 2} ${topY - 15}, ${x} ${topY - 20} Z`, fill: "url(#flInner)" }, f);
+      el("ellipse", { cx: x, cy: topY - 1.5, rx: 3.2, ry: 2.2, fill: "#7FA8FF", opacity: ".55" }, f);
+      el("circle", { class: "ember", cx: x, cy: topY, r: 1.8, fill: "#FF6A2B" }, g);
+      el("path", { class: "smoke", d: `M${x} ${topY - 2} c -6 -8, 6 -14, 0 -22 s 6 -14, 0 -22`, stroke: "#BFB2BD", "stroke-width": 2.4, "stroke-linecap": "round", fill: "none" }, g);
+      el("path", { class: "smoke smoke--2", d: `M${x + 1} ${topY - 4} c 5 -7, -5 -12, 1 -19 s -4 -12, 2 -18`, stroke: "#D4C9D2", "stroke-width": 1.6, "stroke-linecap": "round", fill: "none" }, g);
       // vùng chạm lớn (≥ 44px)
-      el("rect", { class: "candle-hit", x: x - 22, y: topY - 34, width: 44, height: 56, fill: "transparent" }, g);
+      el("rect", { class: "candle-hit", x: x - 24, y: topY - 38, width: 48, height: digits ? 96 : 84, rx: 12, fill: "transparent" }, g);
       candles.push(g);
     }
     return candles;

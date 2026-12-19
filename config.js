@@ -11,7 +11,7 @@
  */
 window.BIRTHDAY_CONFIG = {
   /* ---------- 1. THÔNG TIN CHÍNH ---------- */
-  name: "Huyền",                    // tên em gái
+  name: "Khánh Huyền",              // tên em gái
   age: 20,                          // tuổi mới (chỉ ghi số)
   birthday: "19/12/2006",           // ngày sinh nhật
   sender: "Anh/Chị của em",         // người gửi
@@ -49,7 +49,7 @@ window.BIRTHDAY_CONFIG = {
   song: {
     youtubeId: "Wu8NeFXaoOc",
     start: 0,
-    duration: 30,
+    duration: 60,
   },
 
   /* ---------- 5. KỶ NIỆM ---------- */

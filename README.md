@@ -22,6 +22,10 @@ Nếu video chặn nhúng thì trang bỏ qua nhạc.
 ## Ảnh xem trước khi gửi link
 `og-cover.png` (1200×630) là ảnh hiện khi gửi link qua Messenger/Zalo.
 
+## Nguồn hình
+Đám mây `images/cloud-pink.svg` lấy từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft
+(giấy phép MIT, xem `images/LICENSE-cloud.txt`), đã đổi màu sang hồng.
+
 ## Xem thử trên máy
 ```
 python -m http.server 5500

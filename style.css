@@ -86,13 +86,13 @@ img { display: block; max-width: 100%; }
 /* ---------- Trang trí: mây, lấp lánh, ổ khóa ---------- */
 .deco { position: absolute; pointer-events: none; z-index: 0; }
 .chapter > :not(.deco) { position: relative; z-index: 1; }
-.cloud { width: 170px; height: 93px; filter: drop-shadow(0 10px 14px rgba(226, 92, 147, .25)); animation: float 7s ease-in-out infinite; }
+.cloud { width: 170px; height: auto; filter: drop-shadow(0 10px 14px rgba(226, 92, 147, .25)); animation: float 7s ease-in-out infinite; }
 .cloud--tl { top: 7%; left: -46px; }
-.cloud--br { bottom: 9%; right: -54px; width: 200px; height: 109px; animation-delay: -3s; }
-.cloud--hero-tl { top: 8%; left: -40px; width: 160px; height: 87px; }
-.cloud--hero-br { bottom: 13%; right: -50px; width: 190px; height: 104px; animation-delay: -2.5s; }
-.cloud--side-r { top: 6%; right: -60px; width: 150px; height: 82px; opacity: .85; }
-.cloud--side-l { top: 4%; left: -60px; width: 150px; height: 82px; opacity: .85; animation-delay: -4s; }
+.cloud--br { bottom: 9%; right: -54px; width: 200px; animation-delay: -3s; }
+.cloud--hero-tl { top: 8%; left: -40px; width: 160px; }
+.cloud--hero-br { bottom: 13%; right: -50px; width: 190px; animation-delay: -2.5s; }
+.cloud--side-r { top: 6%; right: -60px; width: 150px; opacity: .85; }
+.cloud--side-l { top: 4%; left: -60px; width: 150px; opacity: .85; animation-delay: -4s; }
 @keyframes float { 50% { transform: translateY(-10px); } }
 
 .spark { width: 22px; height: 22px; filter: drop-shadow(0 0 6px rgba(157, 188, 255, .9)); animation: twinkle 2.6s ease-in-out infinite; }

@@ -470,6 +470,7 @@ body.locked .progress { opacity: 0; pointer-events: none; }
 .ending { position: relative; width: 100%; padding: 48px 0 calc(24px + var(--safe-bottom)); display: flex; flex-direction: column; align-items: center; gap: 12px; animation: rise .7s var(--ease); }
 .ending-big { font-family: var(--f-retro); font-weight: 900; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72; font-size: var(--fs-xl); line-height: 1.2; color: var(--blue); text-shadow: 0 3px 0 rgba(255, 255, 255, .8); }
 .ending-sign { font-weight: 700; color: var(--text-muted); }
+.ending-sign:empty { display: none; }
 .ending-actions { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 300px; margin-top: 12px; }
 .balloons { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
 .balloon {
